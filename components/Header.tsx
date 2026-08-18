@@ -29,7 +29,11 @@ export default function Header({ onHomeClick, className = '' }: HeaderProps) {
       </button>
 
       <div className="flex justify-center items-center">
-        <MerckLogo width={160} />
+        <button
+          type="button"
+          onClick={onHomeClick}
+          aria-label="Return to Start Screen"
+        ><MerckLogo width={160} /></button>
       </div>
 
       <div className="px-5 py-4 border border-transparent rounded-lg" aria-hidden="true">
