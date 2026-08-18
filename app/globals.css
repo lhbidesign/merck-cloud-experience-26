@@ -1,26 +1,105 @@
 @import "tailwindcss";
 
+/* -------------------------------------------------- */
+/* Invention Font Faces                               */
+/* -------------------------------------------------- */
+@font-face {
+  font-family: 'Invention';
+  src: url('/fonts/Invention-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Invention';
+  src: url('/fonts/Invention-BoldItalic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Invention';
+  src: url('/fonts/Invention-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Invention';
+  src: url('/fonts/Invention-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Invention';
+  src: url('/fonts/Invention-LightItalic.woff2') format('woff2');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Invention';
+  src: url('/fonts/Invention-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* -------------------------------------------------- */
+/* Tailwind v4 Theme Variables                        */
+/* -------------------------------------------------- */
+@theme {
+  --color-merck-blue: #0C2340;
+  --color-merck-cyan: #E3FEFC;
+  --color-merck-dark-teal: #006962;
+  --color-merck-light-teal: #6ECEB2;
+  --color-merck-pastel-blue: #69B8F7;
+  --color-merck-pastel-mint: #E4F6F2;
+  --color-merck-teal: #00857C;
+  --color-merck-text: #1A1A1A;
+  --color-word-button-border: #9A9A9A;
+  --color-transparent-button-border: #546375;
+  --font-invention: 'Invention', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* -------------------------------------------------- */
+/* Direct Root Fallbacks                              */
+/* -------------------------------------------------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --merck-blue: #0C2340;
+  --merck-cyan: #E3FEFC;
+  --merck-dark-teal: #006962;
+  --merck-light-teal: #6ECEB2;
+  --merck-pastel-blue: #69B8F7;
+  --merck-pastel-mint: #E4F6F2;
+  --merck-super-light-teal: #6ECEB280;
+  --merck-teal: #00857C;
+  --word-button-border-color: #9A9A9A;
+  --transparent-button-border-color: #546375;
+  --text-color: #1A1A1A;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+/* -------------------------------------------------- */
+/* Utilities                                          */
+/* -------------------------------------------------- */
+@utility whitespace-pre-line {
+  white-space: pre-line;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* -------------------------------------------------- */
+/* Global Base Typography & Kiosk Settings            */
+/* -------------------------------------------------- */
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Invention', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
 }
