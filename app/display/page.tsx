@@ -531,9 +531,9 @@ export default function WordCloudDisplay() {
   }, []);
 
   return (
-    <main className="w-screen h-screen select-none">
+    <main className="w-screen h-screen overflow-hidden select-none">
       <div
-        className="w-full h-full overflow-hidden"
+        className="w-full h-full"
         style={{
           aspectRatio: '16 / 9',
           backgroundImage: 'url(/merck-canvas-texture.webp)',
