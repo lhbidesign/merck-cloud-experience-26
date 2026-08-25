@@ -531,24 +531,22 @@ export default function WordCloudDisplay() {
   }, []);
 
   return (
-    <main className="w-screen h-screen flex items-center justify-center bg-slate-900 overflow-hidden select-none">
-      <div className="relative w-full h-full flex items-center justify-center">
-        <div
-          className="relative w-full h-full shadow-2xl rounded-3xl overflow-hidden flex items-center justify-center"
-          style={{
-            aspectRatio: '16 / 9',
-            backgroundImage: 'url(/merck-canvas-texture.webp)',
-            backgroundRepeat: 'repeat',
-            backgroundSize: '627px 627px',
-          }}
-        >
-          <canvas
-            ref={wordCanvasRef}
-            width={3840}
-            height={2160}
-            className="w-full h-full object-contain"
-          />
-        </div>
+    <main className="w-screen h-screen select-none">
+      <div
+        className="w-full h-full overflow-hidden"
+        style={{
+          aspectRatio: '16 / 9',
+          backgroundImage: 'url(/merck-canvas-texture.webp)',
+          backgroundRepeat: 'repeat',
+          backgroundSize: '627px 627px',
+        }}
+      >
+        <canvas
+          ref={wordCanvasRef}
+          width={3840}
+          height={2160}
+          className="w-full h-full object-contain"
+        />
       </div>
     </main>
   );
