@@ -21,11 +21,14 @@ export default function PreviewPage() {
       const scaleY = availableHeight / TARGET_HEIGHT;
 
       const fittedScale = Math.min(scaleX, scaleY, 1);
+
       setScale(fittedScale);
     };
 
     updateScale();
+
     window.addEventListener('resize', updateScale);
+
     return () => window.removeEventListener('resize', updateScale);
   }, []);
 

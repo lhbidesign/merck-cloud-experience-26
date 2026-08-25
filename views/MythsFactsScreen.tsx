@@ -101,7 +101,7 @@ export default function MythsFactsScreen({ onHome, onNext }: MythsFactsScreenPro
         </div>
 
         <div className="w-full max-w-3xl mt-6 flex items-start gap-4 font-bold">
-          <Image src="/qr-code.jpg" width={100} height={100} loading="lazy" alt="QR code for www.LetsTalkClinicalTrials.com" />
+          <Image src="/qr-code.jpg" width={100} height={100} fetchPriority="high" alt="QR code for www.LetsTalkClinicalTrials.com" />
           <div>
             <p>Let&apos;s talk together</p>
             <p>Scan to learn more about clinical trials</p>

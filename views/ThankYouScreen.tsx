@@ -13,7 +13,9 @@ export default function ThanksScreen({
   autoResetSeconds = 12,
 }: ThanksScreenProps) {
   useEffect(() => {
-    if (!autoResetSeconds || autoResetSeconds <= 0) return;
+    if (!autoResetSeconds || autoResetSeconds <= 0) {
+      return;
+    }
 
     const timer = setTimeout(() => {
       onRestart();

@@ -18,12 +18,14 @@ export default function WordScreen({
   onBack,
   onSubmitSuccess,
 }: WordScreenProps) {
-  const [selectedWord, setSelectedWord] = useState<string>('Trust');
+  const [selectedWord, setSelectedWord] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const handleSubmit = async () => {
-    if (!selectedWord || isSubmitting) return;
+    if (!selectedWord || isSubmitting) {
+      return;
+    }
 
     setIsSubmitting(true);
     setErrorMessage(null);
@@ -35,6 +37,7 @@ export default function WordScreen({
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({ word: selectedWord }),
+        signal: AbortSignal.timeout(8000)
       });
 
       if (!response.ok) {
@@ -44,8 +47,7 @@ export default function WordScreen({
 
       onSubmitSuccess();
     } catch (error: unknown) {
-      const message =
-        error instanceof Error ? error.message : 'Please try again.';
+      const message = error instanceof Error ? error.message : 'Please try again.';
       console.error('Submission error:', message);
       setErrorMessage(message);
     } finally {

@@ -1,8 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { prisma } from '@/lib/prisma';
 import { isWordOption } from '@/lib/words';
 
+export const dynamic = 'force-dynamic';
+
 const RATE_LIMIT_WINDOW_MS = 10_000;  // 10 seconds
-const RATE_LIMIT_MAX_REQUESTS = 25;   // max submissions per window per IP
+const RATE_LIMIT_MAX_REQUESTS = 100;   // max submissions per window per IP
 
 type RateLimitEntry = {
   count: number;
@@ -42,10 +45,34 @@ function isRateLimited(ip: string): boolean {
 
 function cleanupRateLimitMap() {
   const now = Date.now();
+
   for (const [ip, entry] of rateLimitMap.entries()) {
     if (now - entry.windowStart > RATE_LIMIT_WINDOW_MS) {
       rateLimitMap.delete(ip);
     }
+  }
+}
+
+export async function GET() {
+  try {
+    const counts = await prisma.wordSubmission.groupBy({
+      by: ['word'],
+      _count: { word: true },
+    });
+
+    const weights: Record<string, number> = {};
+    for (const item of counts) {
+      weights[item.word] = item._count.word;
+    }
+
+    return NextResponse.json({ weights }, { status: 200 });
+  } catch (error) {
+    console.error('[STATS ERROR]', error);
+
+    return NextResponse.json(
+      { error: 'Failed to fetch word statistics' },
+      { status: 500 }
+    );
   }
 }
 
@@ -68,6 +95,7 @@ export async function POST(request: NextRequest) {
 
     if (origin && host) {
       const originHost = new URL(origin).host;
+
       if (originHost !== host) {
         return NextResponse.json(
           { error: 'Forbidden: Origin mismatch' },
@@ -97,18 +125,23 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const timestamp = new Date().toISOString();
-
-    console.log(`[SUBMISSION] Recorded: "${word}" at ${timestamp}`);
+    const submission = await prisma.wordSubmission.create({
+      data: {
+        word,
+        ip: clientIp === 'unknown' ? null : clientIp,
+      },
+    });
 
     return NextResponse.json({
       success: true,
       message: 'Submission successfully recorded',
-      word,
-      timestamp,
+      id: submission.id,
+      word: submission.word,
+      createdAt: submission.createdAt,
     });
   } catch (error) {
     console.error('[SUBMISSION ERROR]', error);
+
     return NextResponse.json(
       { error: 'Internal server error processing submission' },
       { status: 500 }
