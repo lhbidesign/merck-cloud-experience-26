@@ -9,7 +9,7 @@ export const WORD_OPTIONS = [
 
 
 export const INITIAL_WORD_WEIGHTS: Record<string, number> = Object.fromEntries(
-  WORD_OPTIONS.map((word) => [word, 1])
+  WORD_OPTIONS.map((word) => [word, 0])
 );
 
 export type WordOption = (typeof WORD_OPTIONS)[number];
