@@ -531,8 +531,8 @@ export default function WordCloudDisplay() {
   }, []);
 
   return (
-    <main className="w-screen h-screen flex items-center justify-center bg-slate-900 overflow-hidden select-none p-6 md:p-12">
-      <div className="relative w-full h-full max-w-[95vw] max-h-[90vh] flex items-center justify-center">
+    <main className="w-screen h-screen flex items-center justify-center bg-slate-900 overflow-hidden select-none">
+      <div className="relative w-full h-full flex items-center justify-center">
         <div
           className="relative w-full h-full shadow-2xl rounded-3xl overflow-hidden flex items-center justify-center"
           style={{
